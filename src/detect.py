@@ -5,6 +5,9 @@ import torchvision.transforms as T
 from PIL import Image
 import numpy as np
 
+import ssl
+ssl._create_default_https_context = ssl._create_unverified_context
+
 # Load Mask R-CNN (pretrained on COCO). CPU by default.
 MODEL = torchvision.models.detection.maskrcnn_resnet50_fpn(pretrained=True)
 MODEL.eval()
